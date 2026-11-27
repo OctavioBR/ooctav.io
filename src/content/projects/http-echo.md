@@ -2,6 +2,7 @@
 title: http-echo
 description: Simple HTTP server that echoes request data as JSON, useful for debugging.
 url: https://github.com/OctavioBR/http-echo
+category: tool
 year: 2024
 order: 3
 ---

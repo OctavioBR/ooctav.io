@@ -1,5 +1,6 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
+import { CATEGORIES } from '../lib/categories'
 interface Props {
   projects: CollectionEntry<'projects'>[]
   // Show each project's Markdown body under its description.
@@ -7,14 +8,24 @@ interface Props {
 }
 const { projects, detailed = false } = Astro.props
 const items = await Promise.all(
-  projects.map(async (p) => ({ p, Body: detailed && p.body?.trim() ? (await render(p)).Content : null })),
+  projects.map(async (p) => ({
+    p,
+    category: p.data.category && CATEGORIES[p.data.category],
+    Body: detailed && p.body?.trim() ? (await render(p)).Content : null,
+  })),
 )
 ---
 
 <ul class="ruled">
-  {items.map(({ p, Body }) => (
+  {items.map(({ p, Body, category }) => (
     <li>
       <span class="kicker">{p.data.year}</span>
+      {category && (
+        <svg class="category" viewBox="0 0 24 24" role="img" aria-label={category.label}>
+          <title>{category.label}</title>
+          <Fragment set:html={category.icon} />
+        </svg>
+      )}
       <div>
         <a href={p.data.url}>{p.data.title}</a>
         <span class="sub">{p.data.description}</span>

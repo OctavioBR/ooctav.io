@@ -2,6 +2,7 @@
 title: notion-static-favicon
 description: Chrome extension that stops Notion from changing its tab icon.
 url: https://github.com/platforges/notion-static-favicon
+category: tool
 year: 2026
 order: 4
 ---

@@ -2,6 +2,7 @@
 title: cardduel
 description: Online two-player card game played over rounds on a three-row battlefield.
 url: https://github.com/OctavioBR/cardduel
+category: saas
 year: 2026
 order: 6
 ---

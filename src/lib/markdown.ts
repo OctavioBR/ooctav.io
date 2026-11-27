@@ -1,7 +1,8 @@
 // Builds the Markdown twins of each page (ADR-0001, "Markdown for agents").
 // The .md endpoints and llms-full.txt both use these, so HTML and Markdown
 // come from the same content collections and can't drift apart.
-import { getCollection, getEntry } from 'astro:content'
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content'
+import { CATEGORIES } from './categories'
 import { LINKS, SITE } from '../site'
 import { fillVars } from './vars.mjs'
 import { duration, getResume, jobFacts, jobSpan, range } from './resume'
@@ -25,6 +26,8 @@ const doc = (title: string, description: string, path: string, body: string) =>
     fillVars(absolutize(stripComments(body))).trim(),
   ].join('\n\n') + '\n'
 
+const categoryLabel = (p: CollectionEntry<'projects'>) => p.data.category && CATEGORIES[p.data.category].label
+
 export async function sortedProjects() {
   const projects = await getCollection('projects')
   return projects.sort((a, b) => b.data.order - a.data.order || b.data.year - a.data.year)
@@ -40,7 +43,7 @@ const linksMd = () => LINKS.map((l) => `- [${l.label}](${l.href})`).join('\n')
 
 const projectsMd = async () =>
   (await sortedProjects())
-    .map((p) => `- [${p.data.title}](${p.data.url}) (${p.data.year}): ${p.data.description}`)
+    .map((p) => `- [${p.data.title}](${p.data.url}) (${[p.data.year, categoryLabel(p)].filter(Boolean).join(', ')}): ${p.data.description}`)
     .join('\n')
 
 export async function homeMarkdown() {
@@ -89,7 +92,7 @@ export async function projectsMarkdown() {
   const projects = await sortedProjects()
   const body = projects
     .map((p) =>
-      [`## [${p.data.title}](${p.data.url})`, `${p.data.year}. ${p.data.description}`, p.body?.trim()]
+      [`## [${p.data.title}](${p.data.url})`, `${[p.data.year, categoryLabel(p)].filter(Boolean).join(' · ')}. ${p.data.description}`, p.body?.trim()]
         .filter(Boolean)
         .join('\n\n'),
     )
