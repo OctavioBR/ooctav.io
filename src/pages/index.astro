@@ -8,11 +8,14 @@ import { sortedProjects } from '../lib/markdown'
 const home = await getEntry('pages', 'home')
 if (!home) throw new Error('Missing src/content/pages/home.md')
 const projects = await sortedProjects()
+
+const withHometownFlag = (html: string) =>
+  html.replace(/<a href="([^"]*)">Florianópolis<\/a>/, '<a class="tip" href="$1">Florianópolis<span class="tip-pop tip-pop--flag" aria-hidden="true">🇧🇷</span></a>')
 ---
 
 <Base description={home.data.description} markdownPath="/index.md">
   <h1>{home.data.title}</h1>
-  <section class="prose" set:html={fillVars(home.rendered?.html ?? '')} />
+  <section class="prose" set:html={withHometownFlag(fillVars(home.rendered?.html ?? ''))} />
 
   <section class="section">
     <p class="label">Projects:</p>

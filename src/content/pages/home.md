@@ -8,4 +8,4 @@ I have 15 years of experience and currently focus on cloud, Kubernetes and devel
 
 This site has my [resume](/resume/) and a few open source [projects](/projects/) I've built.
 
-I love traveling the world, but it's always good to be back home, doing worker placement with friends. My [board game gallery](/hobby/) is the proof, and the scoreboards are suspiciously missing.
+I love traveling the world, but it's always good to be back home, where I swap orchestrating containers for playing worker placement with friends. My [board game gallery](/hobby/) is the proof, and the scoreboards are suspiciously missing.
