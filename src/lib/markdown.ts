@@ -27,7 +27,7 @@ const doc = (title: string, description: string, path: string, body: string) =>
 
 export async function sortedProjects() {
   const projects = await getCollection('projects')
-  return projects.sort((a, b) => a.data.order - b.data.order || b.data.year - a.data.year)
+  return projects.sort((a, b) => b.data.order - a.data.order || b.data.year - a.data.year)
 }
 
 async function page(id: 'home') {
