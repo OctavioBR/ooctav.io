@@ -1,7 +1,7 @@
 ---
 title: docker-galpine
 description: GNU C Library compatibility layer for Alpine Linux.
-url: https://github.com/3778/docker-galpine
+url: https://github.com/platforges/docker-galpine
 year: 2020
 order: 4
 ---
