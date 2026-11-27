@@ -1,14 +1,18 @@
 ---
 import { LINKS, SITE } from '../site'
-interface Props { markdownPath?: string }
-const { markdownPath } = Astro.props
+interface Props { markdownPath?: string; elsewhere?: boolean }
+const { markdownPath, elsewhere = true } = Astro.props
 ---
 
 <footer>
-  <p class="label">Elsewhere:</p>
-  <p class="links">
-    {LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
-  </p>
+  {elsewhere && (
+    <>
+      <p class="label">Elsewhere:</p>
+      <p class="links">
+        {LINKS.map((l) => <a href={l.href}>{l.label}</a>)}
+      </p>
+    </>
+  )}
   <p class="muted small">
     © {new Date().getFullYear()} {SITE.name} ·{' '}
     {markdownPath && <><a href={markdownPath}>This page as Markdown</a> ·{' '}</>}

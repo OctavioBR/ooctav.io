@@ -9,11 +9,13 @@ interface Props {
   description?: string
   /** Path of this page's Markdown twin, such as "/resume.md". */
   markdownPath?: string
+  /** Show the footer's "Elsewhere" links. The resume has its own contact bar. */
+  elsewhere?: boolean
   /** Social preview card. Defaults to the generated /og.png; pass null for none. */
   image?: { url: string; alt: string; width: number; height: number; type?: string } | null
 }
 
-const { title, description = SITE.description, markdownPath } = Astro.props
+const { title, description = SITE.description, markdownPath, elsewhere = true } = Astro.props
 const fullTitle = title ? `${title} — ${SITE.name}` : SITE.name
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const defaultImage = {
@@ -79,6 +81,6 @@ const imageUrl = image && new URL(image.url, Astro.site)
     <main id="main">
       <slot />
     </main>
-    <Footer markdownPath={markdownPath} />
+    <Footer markdownPath={markdownPath} elsewhere={elsewhere} />
   </body>
 </html>

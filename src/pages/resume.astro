@@ -37,7 +37,7 @@ const sections = ['About', 'Experience', 'Education', 'Skills', 'Additional', 'C
 const dots = (title: string) => sections.indexOf(title) + 1
 ---
 
-<Base title={data.title} description={data.description} markdownPath="/resume.md">
+<Base title={data.title} description={data.description} markdownPath="/resume.md" elsewhere={false}>
   <ResumeBar slot="header" headline={data.headline} photo={data.photo} />
 
   <div class="resume" id="top">
