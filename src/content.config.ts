@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
+import { ACTION_ICON_IDS } from './lib/actions'
 import { CATEGORY_IDS } from './lib/categories'
 
 // Single-page content (home intro). The file name is the page id.
@@ -72,7 +73,8 @@ const projects = defineCollection({
     title: z.string(),
     description: z.string(),
     url: z.url(),
-    category: z.enum(CATEGORY_IDS).optional(), // icon next to the year, see lib/categories.ts
+    category: z.enum(CATEGORY_IDS).optional(),
+    action: z.object({ label: z.string(), url: z.url(), icon: z.enum(ACTION_ICON_IDS) }).optional(),
     year: z.number().int(),
     order: z.number().int().default(0),
   }),

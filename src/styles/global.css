@@ -137,7 +137,6 @@ hr { border: 0; border-top: 1px solid rgb(var(--color-border)); margin: 2rem 0; 
 .ruled { list-style: none; margin: 0; padding: 0; border-top: 1px solid; }
 .ruled > li {
   display: grid;
-  /* year · category icon · title, the icon spaced evenly between the two */
   grid-template-columns: auto 0.9rem minmax(0, 1fr); /* icon column keeps its width when a project has no category */
   gap: 0.75rem 1rem;
   align-items: baseline; /* year and title share a baseline */
@@ -146,13 +145,32 @@ hr { border: 0; border-top: 1px solid rgb(var(--color-border)); margin: 2rem 0; 
 }
 .ruled .kicker { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
 .ruled .category {
-  /* Baseline alignment puts the SVG's bottom edge on the baseline; shift it
-     down so it centers on the year's digits. */
   width: 0.9rem; height: 0.9rem; translate: 0 0.2rem;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
 .ruled > li > div { grid-column: 3; }
 .ruled a { font-weight: 700; }
+.ruled .action {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-block: -0.5rem;
+  margin-left: 0.75rem;
+  line-height: 1;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 999px;
+}
+.ruled .action:hover { opacity: 1; border-color: currentColor; }
+.ruled .action svg {
+  width: 1.15em; height: 1.15em; margin-right: 0.5em; vertical-align: calc((1cap - 1.15em) / 2);
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
 .ruled .sub { display: block; margin-top: 0.2rem; font-size: 0.75rem; line-height: 1.45; color: rgb(var(--color-text-muted)); }
 .ruled .body { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.55; }
 .ruled .body p { margin: 0; }

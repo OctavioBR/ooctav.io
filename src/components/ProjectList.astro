@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
 import { CATEGORIES } from '../lib/categories'
+import ProjectAction from './ProjectAction.astro'
 interface Props {
   projects: CollectionEntry<'projects'>[]
   // Show each project's Markdown body under its description.
@@ -28,6 +29,7 @@ const items = await Promise.all(
       )}
       <div>
         <a href={p.data.url}>{p.data.title}</a>
+        {p.data.action && <ProjectAction {...p.data.action} />}
         <span class="sub">{p.data.description}</span>
         {Body && <div class="body"><Body /></div>}
       </div>

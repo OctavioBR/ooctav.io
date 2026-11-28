@@ -92,7 +92,7 @@ export async function projectsMarkdown() {
   const projects = await sortedProjects()
   const body = projects
     .map((p) =>
-      [`## [${p.data.title}](${p.data.url})`, `${[p.data.year, categoryLabel(p)].filter(Boolean).join(' · ')}. ${p.data.description}`, p.body?.trim()]
+      [`## [${p.data.title}](${p.data.url})`, `${[p.data.year, categoryLabel(p)].filter(Boolean).join(' · ')}. ${p.data.description}`, p.body?.trim(), p.data.action && `[${p.data.action.label}](${p.data.action.url})`]
         .filter(Boolean)
         .join('\n\n'),
     )

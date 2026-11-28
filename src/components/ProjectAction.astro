@@ -1,0 +1,14 @@
+---
+import { ACTION_ICONS, type ActionIcon } from '../lib/actions'
+interface Props {
+  label: string
+  url: string
+  icon: ActionIcon
+}
+const { label, url, icon } = Astro.props
+---
+
+<a class="action" href={url}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><Fragment set:html={ACTION_ICONS[icon]} /></svg>
+  {label}
+</a>
