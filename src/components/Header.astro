@@ -9,9 +9,20 @@ const path = Astro.url.pathname
 <header>
   <a class="skip" href="#main">Skip to content</a>
   <div class="row">
-    <a href="/" class="home" aria-label="Home">
-      <Image src={avatar} alt="" width={80} height={80} densities={[1, 1.5]} loading="eager" />
-    </a>
+    {/* The avatar is the home link. Hover: the head bobs in 8-bit steps and a
+        pixel house pops up. Click: a backflip, then off home; already home, it
+        shakes its head and quips instead (see the script below). */}
+    <div class="home-wrap">
+      <a href="/" class="home" aria-label="Home" data-here={path === '/' ? '' : undefined}>
+        <span class="face">
+          <Image src={avatar} alt="" width={80} height={80} densities={[1, 1.5]} loading="eager" />
+        </span>
+        <svg class="house" viewBox="0 0 9 8" aria-hidden="true">
+          <path d="M4 0h1v1h1v1h1v1h1v1h1v1H0V4h1V3h1V2h1V1h1zM1 5h7v3H5V6H4v2H1z" />
+        </svg>
+      </a>
+      <span class="bubble" role="status"></span>
+    </div>
     <nav aria-label="Main navigation">
       {NAV.map((item) => (
         <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
@@ -21,11 +32,132 @@ const path = Astro.url.pathname
   </div>
 </header>
 
+<script>
+  const QUIPS = [
+    "you're already home",
+    'still home',
+    'yep. home.',
+    'this is it. this is home.',
+    'ok fine. backflip.',
+  ]
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  const link = document.querySelector<HTMLAnchorElement>('.home')
+  const face = link?.querySelector<HTMLElement>('.face')
+  const bubble = document.querySelector<HTMLElement>('.home-wrap .bubble')
+  let clicks = 0
+  let hideTimer = 0
+
+  // Restart a CSS animation even if it's mid-flight.
+  const play = (name: string) => {
+    if (!face) return
+    face.classList.remove('shake', 'flip')
+    void face.offsetWidth
+    face.classList.add(name)
+  }
+  const say = (text: string) => {
+    if (!bubble) return
+    bubble.textContent = text
+    bubble.classList.add('show')
+    clearTimeout(hideTimer)
+    hideTimer = window.setTimeout(() => bubble.classList.remove('show'), 1800)
+  }
+
+  face?.addEventListener('animationend', () => face.classList.remove('shake', 'flip'))
+  // Coming back through the back/forward cache: don't resume mid-flip.
+  addEventListener('pageshow', () => face?.classList.remove('shake', 'flip'))
+
+  link?.addEventListener('click', (e) => {
+    // New tab, new window, download: let the browser do its thing.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (link.hasAttribute('data-here')) {
+      e.preventDefault()
+      const quip = QUIPS[clicks++ % QUIPS.length]
+      say(quip)
+      if (!still.matches) play(quip === QUIPS.at(-1) ? 'flip' : 'shake')
+      return
+    }
+    if (still.matches) return
+    e.preventDefault()
+    play('flip')
+    // Leave once the landing is done; the timer covers a missed animationend.
+    let gone = false
+    const go = () => { if (!gone) { gone = true; location.href = link.href } }
+    face?.addEventListener('animationend', go, { once: true })
+    setTimeout(go, 900)
+  })
+</script>
+
 <style>
   header { padding-block: 1.5rem; }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .home { display: block; flex-shrink: 0; }
+  .home-wrap { position: relative; flex-shrink: 0; }
+  .home { display: block; position: relative; color: inherit; }
+  .home:hover { opacity: 1; }
+  .face { display: block; transform-origin: 50% 100%; }
   .home img { display: block; image-rendering: pixelated; }
+
+  /* Hover/focus: a choppy two-frame bob, like an idle sprite. */
+  .home:is(:hover, :focus-visible) .face:not(.shake, .flip) { animation: bob 0.5s steps(1) infinite; }
+  @keyframes bob {
+    0% { transform: none; }
+    50% { transform: translateY(-3px) rotate(-3deg); }
+  }
+
+  /* Pixel house badge that pops in at the corner. */
+  .house {
+    position: absolute; right: -0.25rem; bottom: -0.25rem;
+    width: 1.5rem; height: 1.5rem; padding: 0.2rem;
+    fill: currentColor; shape-rendering: crispEdges;
+    background: rgb(var(--color-bg-body)); border: 2px solid currentColor;
+    transform: scale(0); transform-origin: 100% 100%;
+    transition: transform 0.2s steps(3);
+  }
+  .home:hover .house, .home:focus-visible .house { transform: scale(1); }
+
+  /* Click, already home: "no no no". */
+  .face.shake { animation: shake 0.4s steps(6); }
+  @keyframes shake {
+    0%, 100% { transform: none; }
+    20%, 60% { transform: translateX(-4px) rotate(-6deg); }
+    40%, 80% { transform: translateX(4px) rotate(6deg); }
+  }
+
+  /* Click, going home: squash, jump, backflip, land. */
+  /* Separate translate/rotate/scale, not `transform`: transform keyframes
+     with differing function lists blend as matrices, which take the short
+     way round, so -200deg became +160deg and the flip turned back on itself. */
+  .face.flip { animation: flip 0.75s ease-in-out; transform-origin: 50% 50%; }
+  @keyframes flip {
+    0% { translate: 0 0; rotate: 0deg; scale: 1 1; }
+    18% { translate: 0 6px; rotate: 0deg; scale: 1.2 0.75; }
+    28% { translate: 0 -12px; rotate: 0deg; scale: 0.9 1.15; }
+    55% { translate: 0 -36px; rotate: -200deg; scale: 1 1; }
+    78% { translate: 0 0; rotate: -360deg; scale: 1.2 0.8; }
+    90% { translate: 0 -4px; rotate: -360deg; scale: 0.95 1.05; }
+    100% { translate: 0 0; rotate: -360deg; scale: 1 1; }
+  }
+
+  /* Speech bubble under the avatar, with a pixel tail. */
+  .bubble {
+    position: absolute; z-index: 10; left: 0; top: calc(100% + 0.75rem);
+    padding: 0.25rem 0.5rem; white-space: nowrap; font-size: 0.75rem;
+    background: rgb(var(--color-bg-body)); border: 2px solid currentColor;
+    box-shadow: 3px 3px 0 currentColor;
+    opacity: 0; transform: translateY(-4px); pointer-events: none;
+    transition: opacity 0.15s steps(2), transform 0.15s steps(2);
+  }
+  .bubble::before {
+    content: ''; position: absolute; left: 1.5rem; top: -8px;
+    width: 8px; height: 8px; background: currentColor;
+    clip-path: polygon(0 100%, 0 0, 100% 100%);
+  }
+  .bubble.show { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home:is(:hover, :focus-visible) .face:not(.shake, .flip) { animation: none; }
+    .house, .bubble { transition: none; }
+  }
+
   nav { display: flex; align-items: center; gap: 1.25rem; white-space: nowrap; text-transform: uppercase; }
   nav a { color: inherit; text-decoration: none; padding-block: 0.5rem; }
   nav a:hover, nav a:focus-visible, nav a[aria-current='page'] {
@@ -35,6 +167,7 @@ const path = Astro.url.pathname
   @media (max-width: 30rem) {
     .row { gap: 0.75rem; }
     .home img { width: 3.5rem; height: auto; }
+    .house { width: 1.25rem; height: 1.25rem; }
     nav { gap: 0.75rem; font-size: 0.8rem; }
   }
   .skip { position: absolute; left: 50%; top: -100rem; transform: translateX(-50%); padding: 0.5rem 2rem; background: #fff; color: #000; }
