@@ -169,7 +169,7 @@ skills:
     items: [SRE, Incident Post-mortems, Zero-downtime Deployments, Linux, Microservices, Web Architecture, TDD, Agile, Mentoring]
 
 additional:
-  - "[CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/); [Linux Foundation individual supporter](https://www.linuxfoundation.org/about/individual-supporters)."
+  - "[CKAD](https://www.credly.com/badges/1564cc1c-238c-492f-801b-0b81179bf738/public_url); [Linux Foundation individual supporter](https://www.linuxfoundation.org/about/individual-supporters)."
   - "Former organizer of [DevOpsDays](https://devopsdays.org/events/2019-florianopolis/welcome/) and [GopherCon](https://gopherconlatam.org/); talks and meetups."
   - "Fan of hackathons: Microsoft OpenHack SP, [Hacking Health SC](https://hacking-health.org/pt/santa-catarina-pt/), [Code in the Dark](http://floripa.codeinthedark.com.br/)."
   - Speaks Portuguese, English and Russian. Dual citizenship, Brazilian and Italian.
